@@ -52,6 +52,13 @@ target_sources(kinoko PRIVATE
     tmdbsearch.h
 )
 
+# Bundled so the window has its icon even when Kinoko isn't installed.
+qt_add_resources(kinoko "icons"
+    PREFIX "/"
+    BASE ${CMAKE_SOURCE_DIR}
+    FILES ${CMAKE_SOURCE_DIR}/icons/io.github.mooncellar.kinoko.svg
+)
+
 ecm_target_qml_sources(kinoko SOURCES
     qml/Main.qml
     qml/FileDelegate.qml

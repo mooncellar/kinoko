@@ -41,7 +41,7 @@ int main(int argc, char *argv[])
                            QString(),
                            u"https://www.themoviedb.org"_s);
     KAboutData::setApplicationData(aboutData);
-    QApplication::setWindowIcon(QIcon::fromTheme(u"folder-videos"_s));
+    QApplication::setWindowIcon(QIcon::fromTheme(u"io.github.mooncellar.kinoko"_s, QIcon(u":/icons/io.github.mooncellar.kinoko.svg"_s)));
 
     QQmlApplicationEngine engine;
 
