@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Kinoko
+GenericName=Media Renamer
+Comment=Rename and organize your movies, shows and anime
+Exec=kinoko
+Icon=folder-videos
+Type=Application
+Terminal=false
+Categories=Qt;KDE;AudioVideo;Utility;

@@ -1,0 +1,14 @@
+# Build output (also contains the TMDB key: CMakeCache.txt, tmdbkey.h)
+build/
+build-*/
+
+# Your TMDB key
+tmdb-api-key.txt
+
+# Qt Creator
+*.user
+*.user.*
+.qtcreator/
+
+# Personal notes
+kinoko_project_notes
