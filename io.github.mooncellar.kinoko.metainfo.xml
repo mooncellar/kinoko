@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: CC0-1.0 -->
+<!-- SPDX-FileCopyrightText: 2026 mooncellar -->
+<component type="desktop-application">
+  <id>io.github.mooncellar.kinoko</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Kinoko</name>
+  <summary>Rename and organize your movies, shows and anime</summary>
+  <developer id="io.github.mooncellar">
+    <name>mooncellar</name>
+  </developer>
+  <description>
+    <p>
+      Kinoko gives your movies, TV shows and anime clean, consistent file names
+      that media servers like Plex, Jellyfin and Kodi recognize.
+    </p>
+    <ul>
+      <li>Reads title, year, season and episode from file names, including fansub releases</li>
+      <li>Matches files on The Movie Database (TMDB), with AniList helping to recognize anime titles</li>
+      <li>Shows a preview of every new name before anything changes</li>
+      <li>Naming presets for Plex, Jellyfin and Kodi, or your own patterns</li>
+      <li>Renames in place, or renames and moves files into your library folders</li>
+      <li>Renames and moves subtitles together with their video</li>
+      <li>Never overwrites files, and every rename can be undone</li>
+    </ul>
+    <p>
+      This product uses the TMDB API but is not endorsed or certified by TMDB.
+    </p>
+  </description>
+  <launchable type="desktop-id">io.github.mooncellar.kinoko.desktop</launchable>
+  <url type="homepage">https://github.com/mooncellar/kinoko</url>
+  <url type="bugtracker">https://github.com/mooncellar/kinoko/issues</url>
+  <url type="vcs-browser">https://github.com/mooncellar/kinoko</url>
+  <screenshots>
+    <screenshot type="default">
+      <caption>Files matched and ready to rename</caption>
+      <image>https://raw.githubusercontent.com/mooncellar/kinoko/main/screenshots/main.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Naming patterns and library folders</caption>
+      <image>https://raw.githubusercontent.com/mooncellar/kinoko/main/screenshots/settings.png</image>
+    </screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1"/>
+  <requires>
+    <internet>always</internet>
+  </requires>
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+  </supports>
+  <categories>
+    <category>AudioVideo</category>
+    <category>Video</category>
+  </categories>
+  <keywords>
+    <keyword>rename</keyword>
+    <keyword>movies</keyword>
+    <keyword>tv shows</keyword>
+    <keyword>anime</keyword>
+    <keyword>plex</keyword>
+    <keyword>jellyfin</keyword>
+    <keyword>kodi</keyword>
+    <keyword>media</keyword>
+  </keywords>
+  <provides>
+    <binary>kinoko</binary>
+  </provides>
+  <releases>
+    <release version="1.0.0" date="2026-11-30">
+      <description>
+        <p>First release.</p>
+      </description>
+    </release>
+  </releases>
+</component>

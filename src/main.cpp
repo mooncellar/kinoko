@@ -33,13 +33,18 @@ int main(int argc, char *argv[])
                          i18n("Rename and organize your movies, shows and anime"),
                          KAboutLicense::GPL_V3,
                          i18n("© 2026 mooncellar"));
+    aboutData.setLicense(KAboutLicense::GPL_V3, KAboutLicense::OrLaterVersions);
+    aboutData.addAuthor(u"mooncellar"_s, i18nc("@info:credit", "Author"), QString(), u"https://github.com/mooncellar"_s);
+    aboutData.setTranslator(i18nc("NAME OF TRANSLATORS", "Your names"), i18nc("EMAIL OF TRANSLATORS", "Your emails"));
     aboutData.setDesktopFileName(u"io.github.mooncellar.kinoko"_s);
     aboutData.setHomepage(u"https://github.com/mooncellar/kinoko"_s);
-    // TMDB's terms require this credit
-    aboutData.addComponent(i18n("The Movie Database (TMDB)"),
-                           i18n("This product uses the TMDB API but is not endorsed or certified by TMDB."),
-                           QString(),
-                           u"https://www.themoviedb.org"_s);
+    aboutData.setBugAddress("https://github.com/mooncellar/kinoko/issues");
+    // TMDB's terms require this notice
+    aboutData.addCredit(i18n("The Movie Database (TMDB)"),
+                        i18n("This product uses the TMDB API but is not endorsed or certified by TMDB."),
+                        QString(),
+                        u"https://www.themoviedb.org"_s);
+    aboutData.addCredit(i18n("AniList"), i18n("Alternative anime titles"), QString(), u"https://anilist.co"_s);
     KAboutData::setApplicationData(aboutData);
     QApplication::setWindowIcon(QIcon::fromTheme(u"io.github.mooncellar.kinoko"_s, QIcon(u":/icons/io.github.mooncellar.kinoko.svg"_s)));
 

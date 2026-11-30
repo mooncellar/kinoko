@@ -32,6 +32,7 @@ if(BUILD_TESTING)
 endif()
 
 install(FILES io.github.mooncellar.kinoko.desktop DESTINATION ${KDE_INSTALL_APPDIR})
+install(FILES io.github.mooncellar.kinoko.metainfo.xml DESTINATION ${KDE_INSTALL_METAINFODIR})
 install(FILES icons/io.github.mooncellar.kinoko.svg DESTINATION ${KDE_INSTALL_FULL_ICONDIR}/hicolor/scalable/apps)
 
 feature_summary(WHAT ALL FATAL_ON_MISSING_REQUIRED_PACKAGES)

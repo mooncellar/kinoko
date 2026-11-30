@@ -5,8 +5,8 @@ import QtQuick
 import QtQuick.Controls as Controls
 import QtQuick.Dialogs
 import QtQuick.Layouts
-import org.kde.kirigami as Kirigami
 import org.kde.coreaddons as KCoreAddons
+import org.kde.kirigami as Kirigami
 
 import io.github.mooncellar.kinoko
 

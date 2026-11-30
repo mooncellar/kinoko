@@ -6,4 +6,4 @@ Exec=kinoko
 Icon=io.github.mooncellar.kinoko
 Type=Application
 Terminal=false
-Categories=Qt;KDE;AudioVideo;Utility;
+Categories=Qt;KDE;AudioVideo;Video;
