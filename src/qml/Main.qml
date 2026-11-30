@@ -161,6 +161,24 @@ Kirigami.ApplicationWindow {
         id: aboutPage
         Kirigami.AboutPage {
             aboutData: KCoreAddons.AboutData
+
+            // TMDB's terms ask for their logo and this notice.
+            footer: Controls.ToolBar {
+                contentItem: RowLayout {
+                    spacing: Kirigami.Units.largeSpacing
+
+                    Image {
+                        source: "qrc:/icons/tmdb-logo.svg"
+                        sourceSize.height: Kirigami.Units.gridUnit
+                        fillMode: Image.PreserveAspectFit
+                    }
+                    Controls.Label {
+                        Layout.fillWidth: true
+                        wrapMode: Text.Wrap
+                        text: i18n("This product uses the TMDB API but is not endorsed or certified by TMDB.")
+                    }
+                }
+            }
         }
     }
 

@@ -39,9 +39,8 @@ int main(int argc, char *argv[])
     aboutData.setDesktopFileName(u"io.github.mooncellar.kinoko"_s);
     aboutData.setHomepage(u"https://github.com/mooncellar/kinoko"_s);
     aboutData.setBugAddress("https://github.com/mooncellar/kinoko/issues");
-    // TMDB's terms require this notice
     aboutData.addCredit(i18n("The Movie Database (TMDB)"),
-                        i18n("This product uses the TMDB API but is not endorsed or certified by TMDB."),
+                        i18n("Movie and TV show information"),
                         QString(),
                         u"https://www.themoviedb.org"_s);
     aboutData.addCredit(i18n("AniList"), i18n("Alternative anime titles"), QString(), u"https://anilist.co"_s);

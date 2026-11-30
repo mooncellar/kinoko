@@ -57,6 +57,7 @@ qt_add_resources(kinoko "icons"
     PREFIX "/"
     BASE ${CMAKE_SOURCE_DIR}
     FILES ${CMAKE_SOURCE_DIR}/icons/io.github.mooncellar.kinoko.svg
+          ${CMAKE_SOURCE_DIR}/icons/tmdb-logo.svg
 )
 
 ecm_target_qml_sources(kinoko SOURCES

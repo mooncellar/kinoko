@@ -46,3 +46,5 @@ Getting a key is free:
 GPL-3.0-or-later. See [LICENSES/GPL-3.0-or-later.txt](LICENSES/GPL-3.0-or-later.txt).
 
 This product uses the TMDB API but is not endorsed or certified by TMDB.
+The TMDB logo (`icons/tmdb-logo.svg`) belongs to TMDB and is used as described in
+their [logo and attribution guidelines](https://www.themoviedb.org/about/logos-attribution).
