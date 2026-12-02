@@ -1,6 +1,11 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Local Flatpak build of Kinoko from this source folder.
 # The TMDB key comes from tmdb-api-key.txt in the project root (gitignored).
+# Needs org.flatpak.Builder and org.kde.Sdk//6.11 from Flathub. Build and bundle:
+#   cd packaging/flatpak
+#   flatpak run org.flatpak.Builder --force-clean --user --repo=repo build-dir io.github.mooncellar.kinoko.yml
+#   flatpak build-bundle repo ../../dist/kinoko-1.0.0-x86_64.flatpak io.github.mooncellar.kinoko \
+#       --runtime-repo=https://dl.flathub.org/repo/flathub.flatpakrepo
 id: io.github.mooncellar.kinoko
 runtime: org.kde.Platform
 runtime-version: '6.11'

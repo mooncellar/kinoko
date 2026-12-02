@@ -13,6 +13,61 @@ this, and I wanted something that feels native to KDE.
 - Subtitles are renamed and moved with their video
 - Never overwrites files, and every rename can be undone
 
+## Installing
+
+Download the file for your system from the
+[latest release](https://github.com/mooncellar/kinoko/releases/latest).
+
+Kinoko isn't on Flathub yet. I'm going to submit it, and if it's accepted I'll
+update this section with a link.
+
+### Flatpak (any distro)
+
+1. Download `kinoko-1.0.0-x86_64.flatpak`.
+2. Double-click it. Your software center (Discover, GNOME Software) opens it,
+   then click **Install**. Or, in a terminal:
+
+   ```bash
+   flatpak install --user kinoko-1.0.0-x86_64.flatpak
+   ```
+
+Flatpak needs to be set up with the Flathub repository, which most distros
+already have. If not, see [flathub.org/setup](https://flathub.org/setup).
+
+To uninstall: `flatpak uninstall --user io.github.mooncellar.kinoko`
+
+### AppImage (most distros from 2025 on)
+
+1. Download `Kinoko-1.0.0-x86_64.AppImage`.
+2. Right-click it → **Properties** → **Permissions**, tick **Is executable**
+   (or run `chmod +x Kinoko-1.0.0-x86_64.AppImage`).
+3. Double-click it to start Kinoko.
+
+Optional: [Gear Lever](https://flathub.org/apps/it.mijorus.gearlever) adds
+AppImages to your app menu and keeps track of them for you.
+
+The AppImage needs a distro with glibc 2.41 or newer (for example Debian 13,
+Ubuntu 25.04, Fedora 42 or newer). On older systems, use the Flatpak.
+
+### Debian and Ubuntu (.deb)
+
+There are two packages, pick the one for your system:
+
+- `kinoko_1.0.0_amd64-debian-trixie.deb` for Debian 13
+- `kinoko_1.0.0_amd64-ubuntu-26.04.deb` for Ubuntu 26.04
+
+Double-click it to install it with your software center, or in a terminal:
+
+```bash
+sudo apt install ./kinoko_1.0.0_amd64-ubuntu-26.04.deb
+```
+
+Use `apt` (not `dpkg -i`), so the Qt and KDE libraries Kinoko needs are
+installed too. Ubuntu 24.04 and older don't have KDE Frameworks 6, so use the
+Flatpak there.
+
+To uninstall: `sudo apt remove kinoko`
+
 ## Building
 
 ```bash
@@ -28,8 +83,8 @@ and extra-cmake-modules.
 
 Kinoko looks up your files on TMDB, which needs an API key.
 
-- **Packaged releases** (once available) come with a key built in, so you don't
-  need to do anything.
+- **Packaged releases** come with a key built in, so you don't need to do
+  anything.
 - **Building from source:** the key isn't part of this repository, so you need
   your own. Without one, Kinoko still runs, but it can't match files.
 
@@ -40,6 +95,22 @@ Getting a key is free:
 3. Copy the "API Read Access Token" (the long one).
 4. Either save it in a file called `tmdb-api-key.txt` in the project folder
    before building, or paste it into Kinoko under Settings → Your own key.
+
+### Building the packages
+
+The release packages are built with the scripts in `packaging/`. The .deb and
+AppImage scripts need [Podman](https://podman.io) and build inside a Debian or
+Ubuntu container. Put your `tmdb-api-key.txt` in the project folder first to
+build your key in.
+
+```bash
+packaging/deb/build-deb.sh debian:trixie
+packaging/deb/build-deb.sh ubuntu:26.04
+packaging/appimage/build-appimage.sh
+```
+
+For the Flatpak, see the comment at the top of
+`packaging/flatpak/io.github.mooncellar.kinoko.yml`.
 
 ## License
 
