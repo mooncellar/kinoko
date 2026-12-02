@@ -53,6 +53,11 @@ echo "$files" | tar -cf - -T - | podman run --rm -i \
     mkdir -p /AppDir/usr/plugins/iconengines /AppDir/usr/plugins/imageformats /AppDir/usr/plugins/kiconthemes6
     cp $q/iconengines/libqsvgicon.so /AppDir/usr/plugins/iconengines/
     cp $q/imageformats/libqsvg.so /AppDir/usr/plugins/imageformats/
+
+    # Without this, Qt cannot draw with the GPU on Wayland and aborts at start.
+    mkdir -p /AppDir/usr/plugins/wayland-graphics-integration-client
+    cp $q/wayland-graphics-integration-client/libqt-plugin-wayland-egl.so \
+       /AppDir/usr/plugins/wayland-graphics-integration-client/
     cp -r $q/kiconthemes6/iconengines /AppDir/usr/plugins/kiconthemes6/
 
     # Kirigami looks up its desktop style plugin here.
@@ -75,6 +80,7 @@ echo "$files" | tar -cf - -T - | podman run --rm -i \
         --deploy-deps-only /AppDir/usr/plugins/kiconthemes6 \
         --deploy-deps-only /AppDir/usr/plugins/iconengines \
         --deploy-deps-only /AppDir/usr/plugins/imageformats \
+        --deploy-deps-only /AppDir/usr/plugins/wayland-graphics-integration-client \
         --plugin qt --output appimage
 '
 ls -l dist/*.AppImage
