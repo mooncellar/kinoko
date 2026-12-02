@@ -23,12 +23,12 @@ update this section with a link.
 
 ### Flatpak (any distro)
 
-1. Download `kinoko-1.0.0-x86_64.flatpak`.
+1. Download `kinoko-1.1.0-x86_64.flatpak`.
 2. Double-click it. Your software center (Discover, GNOME Software) opens it,
    then click **Install**. Or, in a terminal:
 
    ```bash
-   flatpak install --user kinoko-1.0.0-x86_64.flatpak
+   flatpak install --user kinoko-1.1.0-x86_64.flatpak
    ```
 
 Flatpak needs to be set up with the Flathub repository, which most distros
@@ -38,9 +38,9 @@ To uninstall: `flatpak uninstall --user io.github.mooncellar.kinoko`
 
 ### AppImage (most distros from 2025 on)
 
-1. Download `Kinoko-1.0.0-x86_64.AppImage`.
+1. Download `Kinoko-1.1.0-x86_64.AppImage`.
 2. Right-click it → **Properties** → **Permissions**, tick **Is executable**
-   (or run `chmod +x Kinoko-1.0.0-x86_64.AppImage`).
+   (or run `chmod +x Kinoko-1.1.0-x86_64.AppImage`).
 3. Double-click it to start Kinoko.
 
 Optional: [Gear Lever](https://flathub.org/apps/it.mijorus.gearlever) adds
@@ -53,13 +53,13 @@ Ubuntu 25.04, Fedora 42 or newer). On older systems, use the Flatpak.
 
 There are two packages, pick the one for your system:
 
-- `kinoko_1.0.0_amd64-debian-trixie.deb` for Debian 13
-- `kinoko_1.0.0_amd64-ubuntu-26.04.deb` for Ubuntu 26.04
+- `kinoko_1.1.0_amd64-debian-trixie.deb` for Debian 13
+- `kinoko_1.1.0_amd64-ubuntu-26.04.deb` for Ubuntu 26.04
 
 Double-click it to install it with your software center, or in a terminal:
 
 ```bash
-sudo apt install ./kinoko_1.0.0_amd64-ubuntu-26.04.deb
+sudo apt install ./kinoko_1.1.0_amd64-ubuntu-26.04.deb
 ```
 
 Use `apt` (not `dpkg -i`), so the Qt and KDE libraries Kinoko needs are

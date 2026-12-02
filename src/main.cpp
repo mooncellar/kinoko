@@ -29,7 +29,7 @@ int main(int argc, char *argv[])
 
     KAboutData aboutData(u"kinoko"_s,
                          i18nc("@title", "Kinoko"),
-                         u"1.0.0"_s,
+                         u"1.1.0"_s,
                          i18n("Rename and organize your movies, shows and anime"),
                          KAboutLicense::GPL_V3,
                          i18n("© 2026 mooncellar"));
