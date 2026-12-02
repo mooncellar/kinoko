@@ -278,6 +278,17 @@ QList<FileListModel::MatchRequest> FileListModel::unmatchedFiles() const
     return result;
 }
 
+QList<std::pair<FileListModel::MatchRequest, FileListModel::Match>> FileListModel::matchedFiles() const
+{
+    QList<std::pair<MatchRequest, Match>> result;
+    for (const Entry &entry : m_entries) {
+        if (entry.match.state == Matched) {
+            result.append({{entry.path, entry.parsed}, entry.match});
+        }
+    }
+    return result;
+}
+
 void FileListModel::setMatch(const QString &path, const Match &match)
 {
     for (qsizetype row = 0; row < m_entries.size(); ++row) {

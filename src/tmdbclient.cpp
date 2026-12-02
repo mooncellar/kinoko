@@ -6,7 +6,6 @@
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
-#include <QLocale>
 #include <QNetworkReply>
 #include <QNetworkRequest>
 #include <QRegularExpression>
@@ -42,7 +41,7 @@ TmdbClient::TmdbClient(QObject *parent)
     m_network.setAutoDeleteReplies(true);
 }
 
-void TmdbClient::get(const QString &path, QUrlQuery query, ReplyCallback callback)
+void TmdbClient::get(const QString &path, QUrlQuery query, ReplyCallback callback, const QString &language)
 {
     const QString key = Settings::instance()->effectiveTmdbKey();
     if (key.isEmpty()) {
@@ -50,7 +49,7 @@ void TmdbClient::get(const QString &path, QUrlQuery query, ReplyCallback callbac
         return;
     }
 
-    query.addQueryItem(u"language"_s, QLocale().name().replace(u'_', u'-'));
+    query.addQueryItem(u"language"_s, language.isEmpty() ? Settings::instance()->requestLanguage() : language);
 
     QNetworkRequest request;
     request.setHeader(QNetworkRequest::UserAgentHeader, u"Kinoko/1.0"_s);
@@ -138,18 +137,6 @@ void TmdbClient::searchTv(const QString &title, int year, SearchCallback callbac
     search(true, title, year, std::move(callback));
 }
 
-void TmdbClient::episodeTitle(int tvId, int season, int episode, EpisodeCallback callback)
-{
-    const QString path = u"/tv/%1/season/%2/episode/%3"_s.arg(tvId).arg(season).arg(episode);
-    get(path, {}, [callback](int status, const QJsonObject &json, const QString &error) {
-        if (status == 404) {
-            callback({}, {}); // the show exists, but not this episode
-        } else {
-            callback(json.value("name"_L1).toString(), error);
-        }
-    });
-}
-
 void TmdbClient::seasons(int tvId, SeasonsCallback callback)
 {
     get(u"/tv/%1"_s.arg(tvId), {}, [callback](int, const QJsonObject &json, const QString &error) {
@@ -167,7 +154,7 @@ void TmdbClient::seasons(int tvId, SeasonsCallback callback)
     });
 }
 
-void TmdbClient::seasonEpisodes(int tvId, int season, EpisodesCallback callback)
+void TmdbClient::seasonEpisodes(int tvId, int season, const QString &language, EpisodesCallback callback)
 {
     get(u"/tv/%1/season/%2"_s.arg(tvId).arg(season), {}, [callback](int, const QJsonObject &json, const QString &error) {
         QList<TmdbEpisode> episodes;
@@ -176,6 +163,37 @@ void TmdbClient::seasonEpisodes(int tvId, int season, EpisodesCallback callback)
             const QJsonObject episode = value.toObject();
             episodes.append({episode.value("episode_number"_L1).toInt(-1), episode.value("name"_L1).toString()});
         }
+        QList<std::pair<int, QString>> names;
+        for (const TmdbEpisode &episode : std::as_const(episodes)) {
+            names.append({episode.number, episode.title});
+        }
+        const QList<bool> placeholders = Titles::placeholderFlags(names);
+        for (qsizetype i = 0; i < episodes.size(); ++i) {
+            episodes[i].placeholder = placeholders.at(i);
+        }
         callback(episodes, error);
+    }, language);
+}
+
+void TmdbClient::titleInfo(bool tv, int id, TitleInfoCallback callback)
+{
+    QUrlQuery query;
+    query.addQueryItem(u"append_to_response"_s, u"translations"_s);
+    get(tv ? u"/tv/%1"_s.arg(id) : u"/movie/%1"_s.arg(id), query, [tv, callback](int, const QJsonObject &json, const QString &error) {
+        const auto titleKey = tv ? "name"_L1 : "title"_L1;
+        TitleInfo info{
+            .originalTitle = json.value(tv ? "original_name"_L1 : "original_title"_L1).toString(),
+            .originalLanguage = json.value("original_language"_L1).toString(),
+            .translations = {},
+        };
+        const QJsonArray translations = json.value("translations"_L1).toObject().value("translations"_L1).toArray();
+        for (const QJsonValue &value : translations) {
+            const QJsonObject t = value.toObject();
+            info.translations.append({
+                t.value("iso_639_1"_L1).toString() + u'-' + t.value("iso_3166_1"_L1).toString(),
+                t.value("data"_L1).toObject().value(titleKey).toString().trimmed(),
+            });
+        }
+        callback(info, error);
     });
 }

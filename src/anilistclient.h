@@ -11,6 +11,7 @@
 #include <QTimer>
 
 #include <functional>
+#include <optional>
 
 /**
  * Alternative titles from AniList ("Sousou no Frieren" -> "Frieren: Beyond
@@ -29,15 +30,25 @@ public:
     /// Shared, so there's a single request queue.
     static AniListClient *instance();
 
+    struct Anime {
+        QString english; // often missing
+        QString romaji;
+        QString native;
+        QStringList synonyms;
+    };
+
     /// English, romaji and a few synonyms of the best match; empty if unknown.
     using TitlesCallback = std::function<void(const QStringList &titles, const QString &error)>;
-
     void alternativeTitles(const QString &title, TitlesCallback callback);
+
+    /// The best match for @p search; nullopt if AniList knows none.
+    using AnimeCallback = std::function<void(const std::optional<Anime> &anime, const QString &error)>;
+    void find(const QString &search, AnimeCallback callback);
 
 private:
     struct Request {
         QString title;
-        TitlesCallback callback;
+        AnimeCallback callback;
     };
 
     void sendNext();
@@ -46,5 +57,5 @@ private:
     QNetworkAccessManager m_network;
     QQueue<Request> m_queue;
     QTimer m_pause; // the gap between two requests
-    QHash<QString, QStringList> m_cache;
+    QHash<QString, std::optional<Anime>> m_cache;
 };

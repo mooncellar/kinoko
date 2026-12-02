@@ -23,7 +23,7 @@ constexpr int pauseMs = 2500;
 const auto query = uR"(query ($search: String) {
   Page(perPage: 1) {
     media(search: $search, type: ANIME) {
-      title { english romaji }
+      title { english romaji native }
       synonyms
     }
   }
@@ -45,6 +45,19 @@ AniListClient *AniListClient::instance()
 }
 
 void AniListClient::alternativeTitles(const QString &title, TitlesCallback callback)
+{
+    find(title, [callback](const std::optional<Anime> &anime, const QString &error) {
+        QStringList titles;
+        if (anime) {
+            titles << anime->english << anime->romaji << anime->synonyms.first(std::min<qsizetype>(3, anime->synonyms.size()));
+            titles.removeAll(QString());
+            titles.removeDuplicates();
+        }
+        callback(titles, error);
+    });
+}
+
+void AniListClient::find(const QString &title, AnimeCallback callback)
 {
     const QString key = title.toLower();
     if (const auto it = m_cache.constFind(key); it != m_cache.cend()) {
@@ -109,19 +122,22 @@ void AniListClient::send(const Request &request)
             return;
         }
 
-        QStringList titles;
+        std::optional<Anime> anime;
         if (!media.isEmpty()) {
             const QJsonObject best = media.first().toObject();
             const QJsonObject title = best.value("title"_L1).toObject();
-            titles << title.value("english"_L1).toString() << title.value("romaji"_L1).toString();
+            anime = Anime{
+                .english = title.value("english"_L1).toString(),
+                .romaji = title.value("romaji"_L1).toString(),
+                .native = title.value("native"_L1).toString(),
+                .synonyms = {},
+            };
             const QJsonArray synonyms = best.value("synonyms"_L1).toArray();
-            for (qsizetype i = 0; i < synonyms.size() && i < 3; ++i) {
-                titles << synonyms.at(i).toString();
+            for (const QJsonValue &synonym : synonyms) {
+                anime->synonyms << synonym.toString();
             }
-            titles.removeAll(QString());
-            titles.removeDuplicates();
         }
-        m_cache.insert(request.title.toLower(), titles);
-        request.callback(titles, {});
+        m_cache.insert(request.title.toLower(), anime);
+        request.callback(anime, {});
     });
 }

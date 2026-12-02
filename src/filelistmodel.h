@@ -103,6 +103,7 @@ public:
         // absolute numbers ("Show - 30") converted to TMDB's season/episode
         int season = -1;
         int episode = -1;
+        bool tv = false; // a show rather than a movie
     };
 
     struct Move {
@@ -136,6 +137,7 @@ public:
 
     QList<MatchRequest> allFiles() const;
     QList<MatchRequest> unmatchedFiles() const;
+    QList<std::pair<MatchRequest, Match>> matchedFiles() const;
     /// No-op if the file has been removed from the list in the meantime.
     void setMatch(const QString &path, const Match &match);
 

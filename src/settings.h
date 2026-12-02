@@ -6,6 +6,7 @@
 #include <QObject>
 #include <QStringList>
 #include <QUrl>
+#include <QVariantList>
 #include <QtQmlIntegration/qqmlintegration.h>
 
 class QQmlEngine;
@@ -40,7 +41,21 @@ class Settings : public QObject
     Q_PROPERTY(QString animeShowsFolder READ animeShowsFolder WRITE setAnimeShowsFolder NOTIFY foldersChanged)
     Q_PROPERTY(QString animeMoviesFolder READ animeMoviesFolder WRITE setAnimeMoviesFolder NOTIFY foldersChanged)
 
+    /// "" = the system language, "original", or a TMDB language code like "es-ES".
+    Q_PROPERTY(QString titleLanguage READ titleLanguage WRITE setTitleLanguage NOTIFY titlesChanged)
+    /// For the combo box: a list of {value, text}.
+    Q_PROPERTY(QVariantList titleLanguageOptions READ titleLanguageOptions CONSTANT)
+    Q_PROPERTY(AnimeTitles animeTitles READ animeTitles WRITE setAnimeTitles NOTIFY titlesChanged)
+
 public:
+    enum AnimeTitles {
+        SameAsOtherTitles,
+        Romaji,
+        English,
+        Native,
+    };
+    Q_ENUM(AnimeTitles)
+
     static Settings *instance();
     static Settings *create(QQmlEngine *, QJSEngine *); // used by QML
 
@@ -80,12 +95,25 @@ public:
     void setAnimeMoviesFolder(const QString &folder);
 
     QString libraryFolderFor(bool tv, bool anime) const;
+
+    QString titleLanguage() const;
+    void setTitleLanguage(const QString &language);
+    QVariantList titleLanguageOptions() const;
+    AnimeTitles animeTitles() const;
+    void setAnimeTitles(AnimeTitles titles);
+    /// The language titles are wanted in: "original" or a code, never empty.
+    QString effectiveTitleLanguage() const;
+    /// The language for TMDB requests (search results, plot summaries).
+    QString requestLanguage() const;
+    /// The desktop's language as a TMDB code, e.g. "es-ES".
+    static QString systemLanguage();
     Q_INVOKABLE QString localPath(const QUrl &url) const;
 
 Q_SIGNALS:
     void tmdbKeyOverrideChanged();
     void namingChanged();
     void foldersChanged();
+    void titlesChanged();
 
 private:
     explicit Settings(QObject *parent = nullptr);
@@ -100,4 +128,6 @@ private:
     bool m_movieFolders = false;
     QString m_animeShowsFolder;
     QString m_animeMoviesFolder;
+    QString m_titleLanguage;
+    AnimeTitles m_animeTitles = SameAsOtherTitles;
 };

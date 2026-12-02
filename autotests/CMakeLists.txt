@@ -27,3 +27,9 @@ ecm_add_test(subtitlestest.cpp ${CMAKE_SOURCE_DIR}/src/subtitles.cpp
     LINK_LIBRARIES Qt6::Core Qt6::Test
 )
 target_include_directories(subtitlestest PRIVATE ${CMAKE_SOURCE_DIR}/src)
+
+ecm_add_test(titlestest.cpp ${CMAKE_SOURCE_DIR}/src/titles.cpp
+    TEST_NAME titlestest
+    LINK_LIBRARIES Qt6::Core Qt6::Test
+)
+target_include_directories(titlestest PRIVATE ${CMAKE_SOURCE_DIR}/src)

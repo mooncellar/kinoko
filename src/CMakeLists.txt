@@ -50,6 +50,8 @@ target_sources(kinoko PRIVATE
     tmdbclient.h
     tmdbsearch.cpp
     tmdbsearch.h
+    titles.cpp
+    titles.h
 )
 
 # Bundled so the window has its icon even when Kinoko isn't installed.

@@ -85,6 +85,42 @@ Kirigami.ScrollablePage {
     Kirigami.FormLayout {
         Kirigami.Separator {
             Kirigami.FormData.isSection: true
+            Kirigami.FormData.label: i18nc("@title:group", "Titles")
+        }
+
+        Controls.ComboBox {
+            Kirigami.FormData.label: i18nc("@label:listbox", "Title language:")
+            model: Settings.titleLanguageOptions
+            textRole: "text"
+            valueRole: "value"
+            currentIndex: count > 0 ? indexOfValue(Settings.titleLanguage) : -1
+            onActivated: Settings.titleLanguage = currentValue
+        }
+
+        Controls.ComboBox {
+            Kirigami.FormData.label: i18nc("@label:listbox", "Anime titles:")
+            model: [
+                { value: Settings.SameAsOtherTitles, text: i18nc("@item:inlistbox anime titles", "Same as other titles") },
+                { value: Settings.Romaji, text: i18nc("@item:inlistbox anime titles", "Romaji (Sousou no Frieren)") },
+                { value: Settings.English, text: i18nc("@item:inlistbox anime titles", "English (Frieren: Beyond Journey's End)") },
+                { value: Settings.Native, text: i18nc("@item:inlistbox anime titles", "Japanese (葬送のフリーレン)") },
+            ]
+            textRole: "text"
+            valueRole: "value"
+            currentIndex: count > 0 ? indexOfValue(Settings.animeTitles) : -1
+            onActivated: Settings.animeTitles = currentValue
+        }
+
+        Controls.Label {
+            Layout.fillWidth: true
+            Layout.maximumWidth: Kirigami.Units.gridUnit * 30
+            wrapMode: Text.Wrap
+            font: Kirigami.Theme.smallFont
+            text: i18n("Titles and episode names come from TMDB in this language. When TMDB has no translation, the English title is used. Anime titles come from AniList. Files that are already matched get their new titles right away.")
+        }
+
+        Kirigami.Separator {
+            Kirigami.FormData.isSection: true
             Kirigami.FormData.label: i18nc("@title:group", "Naming")
         }
 
