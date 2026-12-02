@@ -12,3 +12,12 @@ tmdb-api-key.txt
 
 # Personal notes
 kinoko_project_notes
+
+# Packaging output
+.flatpak-builder/
+packaging/flatpak/build-dir/
+packaging/flatpak/repo/
+dist/
+*.flatpak
+*.AppImage
+*.deb

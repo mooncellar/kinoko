@@ -1,0 +1,32 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Local Flatpak build of Kinoko from this source folder.
+# The TMDB key comes from tmdb-api-key.txt in the project root (gitignored).
+id: io.github.mooncellar.kinoko
+runtime: org.kde.Platform
+runtime-version: '6.11'
+sdk: org.kde.Sdk
+command: kinoko
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=fallback-x11
+  - --socket=wayland
+  - --device=dri
+  # Renaming and moving media files needs real paths, anywhere the user keeps them
+  # (home, /mnt, /media, other drives). The file portal can't move files.
+  - --filesystem=host
+modules:
+  - name: kinoko
+    buildsystem: cmake-ninja
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DBUILD_TESTING=OFF
+    sources:
+      - type: dir
+        path: ../..
+        skip:
+          - build
+          - .git
+          - packaging/flatpak/.flatpak-builder
+          - packaging/flatpak/build-dir
+          - packaging/flatpak/repo
