@@ -12,7 +12,7 @@ namespace
 {
 QString number(int value, int digits = 1)
 {
-    return value < 0 ? QString() : u"%1"_s.arg(value, digits, 10, u'0');
+    return value < 0 ? QString() : u"%1"_s.arg(value, digits, 10, QChar(u'0'));
 }
 }
 

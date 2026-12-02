@@ -35,4 +35,19 @@ install(FILES io.github.mooncellar.kinoko.desktop DESTINATION ${KDE_INSTALL_APPD
 install(FILES io.github.mooncellar.kinoko.metainfo.xml DESTINATION ${KDE_INSTALL_METAINFODIR})
 install(FILES icons/io.github.mooncellar.kinoko.svg DESTINATION ${KDE_INSTALL_FULL_ICONDIR}/hicolor/scalable/apps)
 
+# .deb packages (packaging/deb/build-deb.sh). Library dependencies are found
+# by dpkg-shlibdeps; QML modules are loaded at runtime, so list them here.
+set(CPACK_GENERATOR "DEB")
+set(CPACK_PACKAGE_NAME "kinoko")
+set(CPACK_PACKAGE_VENDOR "mooncellar")
+set(CPACK_PACKAGE_CONTACT "mooncellar <255712053+mooncellar@users.noreply.github.com>")
+set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "Rename and organize your movies, shows and anime")
+set(CPACK_PACKAGE_HOMEPAGE_URL "https://github.com/mooncellar/kinoko")
+set(CPACK_DEBIAN_FILE_NAME DEB-DEFAULT)
+set(CPACK_DEBIAN_PACKAGE_SECTION "video")
+set(CPACK_DEBIAN_PACKAGE_SHLIBDEPS ON)
+set(CPACK_DEBIAN_PACKAGE_DEPENDS "qml6-module-org-kde-kirigami, qml6-module-org-kde-coreaddons, qml6-module-qtquick-controls, qml6-module-qtquick-dialogs, qml6-module-qtquick-layouts, qml6-module-qtquick-templates, qml6-module-qtquick-window, qml6-module-qtqml-workerscript, qml6-module-qt-labs-folderlistmodel, qml6-module-qtcore, qt6-qpa-plugins")
+set(CPACK_DEBIAN_PACKAGE_RECOMMENDS "kf6-breeze-icon-theme, qml6-module-org-kde-desktop")
+include(CPack)
+
 feature_summary(WHAT ALL FATAL_ON_MISSING_REQUIRED_PACKAGES)
