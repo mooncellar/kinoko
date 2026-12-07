@@ -2,7 +2,7 @@
 
 cmake_minimum_required(VERSION 3.20)
 
-project(kinoko VERSION 1.1.0 LANGUAGES CXX)
+project(kinoko VERSION 1.1.1 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -34,6 +34,8 @@ endif()
 install(FILES io.github.mooncellar.kinoko.desktop DESTINATION ${KDE_INSTALL_APPDIR})
 install(FILES io.github.mooncellar.kinoko.metainfo.xml DESTINATION ${KDE_INSTALL_METAINFODIR})
 install(FILES icons/io.github.mooncellar.kinoko.svg DESTINATION ${KDE_INSTALL_FULL_ICONDIR}/hicolor/scalable/apps)
+# Flathub wants the license in share/licenses/<app id>.
+install(FILES LICENSES/GPL-3.0-or-later.txt DESTINATION ${KDE_INSTALL_DATAROOTDIR}/licenses/io.github.mooncellar.kinoko)
 
 # .deb packages (packaging/deb/build-deb.sh). Library dependencies are found
 # by dpkg-shlibdeps; QML modules are loaded at runtime, so list them here.

@@ -6,7 +6,7 @@
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0-or-later</project_license>
   <name>Kinoko</name>
-  <summary>Rename and organize your movies, shows and anime</summary>
+  <summary>Rename your movies, shows and anime</summary>
   <developer id="io.github.mooncellar">
     <name>mooncellar</name>
   </developer>
@@ -35,13 +35,21 @@
   <screenshots>
     <screenshot type="default">
       <caption>Files matched and ready to rename</caption>
-      <image>https://raw.githubusercontent.com/mooncellar/kinoko/main/screenshots/main.png</image>
+      <image>https://raw.githubusercontent.com/mooncellar/kinoko/v1.1.1/screenshots/main.png</image>
     </screenshot>
     <screenshot>
       <caption>Naming patterns and library folders</caption>
-      <image>https://raw.githubusercontent.com/mooncellar/kinoko/main/screenshots/settings.png</image>
+      <image>https://raw.githubusercontent.com/mooncellar/kinoko/v1.1.1/screenshots/settings.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Preview of every new name before anything changes</caption>
+      <image>https://raw.githubusercontent.com/mooncellar/kinoko/v1.1.1/screenshots/preview.png</image>
     </screenshot>
   </screenshots>
+  <branding>
+    <color type="primary" scheme_preference="light">#f2c6a0</color>
+    <color type="primary" scheme_preference="dark">#5b3a29</color>
+  </branding>
   <content_rating type="oars-1.1"/>
   <requires>
     <internet>always</internet>
@@ -68,6 +76,11 @@
     <binary>kinoko</binary>
   </provides>
   <releases>
+    <release version="1.1.1" date="2026-12-07">
+      <description>
+        <p>Packaging update for Flathub. No changes to how Kinoko works.</p>
+      </description>
+    </release>
     <release version="1.1.0" date="2026-12-02">
       <description>
         <p>Titles in your language.</p>
