@@ -21,3 +21,4 @@ dist/
 *.flatpak
 *.AppImage
 *.deb
+*.rpm
